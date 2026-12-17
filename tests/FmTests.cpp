@@ -137,3 +137,25 @@ TEST_CASE ("FM: notes die away, the key damps them, the pedal holds them", "[fm]
         CHECK (std::abs (level (pedal, 1.1, 1.4) - level (held, 1.1, 1.4)) < 1.0);
     }
 }
+
+TEST_CASE ("Layers: the balance goes from the Rhodes to FM, and the two do not cancel", "[fm]")
+{
+    auto strike = [] (const char* instrument, float balance, int note) {
+        PluginProcessor p;
+        ready (p, instrument);
+        setParam (p, "voicing_balance", balance);
+        REQUIRE (waitForInstrument (p));
+        render (p, 0.5, {});
+        return play (p, { on (0.0, note) }, 4.5);
+    };
+    for (const int note : { 41, 48, 55, 60, 65, 72, 79, 84 })
+    {
+        const auto rhodes = strike ("mark1", 0, note), fm = strike ("rhodes_fm", 100, note), both = strike ("rhodes_fm", 0, note);
+        CHECK (std::abs (level (strike ("rhodes_fm", -100, note), 0, 1) - level (rhodes, 0, 1) - 1.0) < 0.5);
+        double dip = 100; // against the two added without regard to phase
+        for (double s = 0; s < 4.0; s += 0.1)
+            dip = std::min (dip, level (both, s, s + 0.1) - 10.0 * std::log10 (0.5 * std::pow (10.0, level (rhodes, s, s + 0.1) / 10) + 0.5 * std::pow (10.0, level (fm, s, s + 0.1) / 10)));
+        WARN ("note " << note << ": Rhodes " << level (rhodes, 0, 1) << ", FM " << level (fm, 0, 1) << ", both " << level (both, 0, 1) << " dB; deepest dip " << dip << " dB");
+        CHECK (dip > -8.0);
+    }
+}

@@ -17,6 +17,7 @@ instrument choice is saved in projects and presets; new instruments go at the en
 | 9 | FM Piano DX | `fm_dx` | FM | six operators | A0–C8 | 44.1 kHz |
 | 10 | FM Piano TX | `fm_tx` | FM | six operators | A0–C8 | 44.1 kHz |
 | 11 | FM Piano Bells | `fm_bells` | FM | six operators | A0–C8 | 44.1 kHz |
+| 12 | Rhodes + FM | `rhodes_fm` | both | model and FM | E1–E7 | 44.1 kHz |
 
 - **Physical models** (the Rhodes and reed engines): every key is a physical system of hammer (or the Pianet's pad), tine or reed and
   pickup; no samples. The presets are calibrated key by key against recordings at 44.1 kHz. The Pianet has no sustain pedal (the

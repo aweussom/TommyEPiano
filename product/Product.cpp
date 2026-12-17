@@ -11,6 +11,7 @@ namespace tw::engines
 std::unique_ptr<SoundEngine> createTinesEngine (const Setup& setup, std::string* error);
 std::unique_ptr<SoundEngine> createReedsEngine (const Setup& setup, std::string* error);
 std::unique_ptr<SoundEngine> createFmEngine (const Setup& setup, std::string* error);
+std::unique_ptr<SoundEngine> createLayerEngine (const Setup& setup, std::string* error);
 } // namespace tw::engines
 
 namespace tw
@@ -28,11 +29,12 @@ namespace ids
     inline constexpr const char* pickupOffset = "voicing_pickup_offset";
     inline constexpr const char* tonebarDetune = "voicing_tonebar_detune";
     inline constexpr const char* damperRelease = "voicing_damper_release";
+    inline constexpr const char* balance = "voicing_balance";
 } // namespace ids
 
 namespace
 {
-enum Family { Tines, Reeds, Clavinet, Fm };
+enum Family { Tines, Reeds, Clavinet, Fm, Layer };
 
 std::unique_ptr<engines::SoundEngine> create (int family, const engines::Setup& setup, std::string* error)
 {
@@ -41,6 +43,7 @@ std::unique_ptr<engines::SoundEngine> create (int family, const engines::Setup& 
         case Tines: return engines::createTinesEngine (setup, error);
         case Reeds: return engines::createReedsEngine (setup, error);
         case Fm: return engines::createFmEngine (setup, error);
+        case Layer: return engines::createLayerEngine (setup, error);
         default: return engines::createHybridEngine (setup, error);
     }
 }
@@ -188,6 +191,9 @@ std::vector<FactoryPreset> presets()
         { "DX Sweet", "fm_dx", { { ids::hardness, -110 }, { ids::reverbOn, 1 }, { ids::reverbMix, 16 } } },
         { "DX Ballad Bells", "fm_bells", { { ids::reverbOn, 1 }, { ids::reverbMix, 24 }, { ids::reverbDecay, 2.6f } } },
         { "FM Modern", "fm_bells", { { ids::hardness, -70 }, { ids::fxOn, 1 }, { ids::panOn, 0 }, { ids::delayOn, 0 }, { ids::fxDrive, 0 }, { ids::compOn, 1 }, { ids::compAmount, 30 } } },
+        // Rhodes and FM in layers
+        { "Galaxy EP", "rhodes_fm", { { ids::fxOn, 1 }, { ids::panOn, 0 }, { ids::delayOn, 0 }, { ids::fxDrive, 0 }, { ids::chorusOn, 1 }, { ids::chorusRate, 0.5f },
+                                        { ids::chorusDepth, 2 }, { ids::reverbOn, 1 }, { ids::reverbMix, 18 }, { ids::reverbDecay, 2.0f } } }, // 41
     };
 }
 
@@ -231,6 +237,8 @@ const Product& product()
                 { { ids::hardness, "Brightness" }, { ids::unison, "Detune" } },
                 { { ids::hardness, "How far the modulators move the carriers: 6 dB per 100 %, brighter or rounder." },
                     { ids::unison, "How far apart the two layers are tuned (TX and Bells; DX has one)." } } },
+            { "LAYERS", "LAYERED PIANO", "A Rhodes and an FM piano under the same keys.", "MODEL + FM", "Physical model and FM synthesis",
+                { { "LAYERS", { ids::balance } }, { "ATTACK", { ids::hardness } }, { "DAMPER", { ids::damperRelease } } } },
         },
 
         // The physical models keep the levels their engines calibrate (the median of C3-C5 at velocity 100 on one target); the trim
@@ -249,6 +257,7 @@ const Product& product()
             { Fm, "fm_dx", "FM Piano DX", -10.5f, -2.0f },
             { Fm, "fm_tx", "FM Piano TX", -10.5f, -2.0f },
             { Fm, "fm_bells", "FM Piano Bells", -10.5f, -2.0f },
+            { Layer, "rhodes_fm", "Rhodes + FM", 1.0f, -2.0f },
         },
 
         // A heavier hammer and a thinner tine or reed stop at +100 % and -30 %: further, with a hard hammer, the contact of the
@@ -265,6 +274,7 @@ const Product& product()
             knob (ids::decay, "Decay", "Decay", "Decay time of every mode: +100 % doubles it.", -90, 300, "%"),
             knob (ids::unison, "Unison", "Unison", "Spread of the strings of one note: more beating and shimmer.", -100, 200, "%"),
             knob (ids::stretch, "Stretch", "Stretch", "Stretch tuning about C4, in cents per octave.", -20, 20, "ct/oct", 1),
+            knob (ids::balance, "Layer Balance", "Balance", "The Rhodes against FM: -100 % is only the Rhodes, +100 % only FM.", -100, 100, "%"),
         },
 
         mk8Modules(), strikeCells(), presets(), {}, create,

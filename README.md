@@ -1,7 +1,7 @@
 # TommyTines
 
 Electric pianos as one VST3 plug-in for Windows 11: six Rhodes, Wurlitzer 200A, Hohner Pianet T,
-Hohner Clavinet D6 and three FM pianos (DX, TX, Bells). A fork of
+Hohner Clavinet D6 three FM pianos (DX, TX, Bells) and a Rhodes with FM in layers. A fork of
 [ToneWerk](https://github.com/Michi71/ToneWerk), GPL-3.0-or-later. Nothing to download, no account.
 
 Its grand pianos have moved to TommyGrand (`../../piano/TommyGrand`). The panel and the effects are in `../../common`.

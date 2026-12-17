@@ -28,6 +28,10 @@ target_include_directories(fm PRIVATE engine/fm)
 target_compile_definitions(fm PRIVATE Env=MsfaEnv Sin=MsfaSin Exp2=MsfaExp2 Tanh=MsfaTanh)
 tommy_engine_options(fm)
 
+add_library(layer STATIC engine/adapters/layer_engine.cpp) # Rhodes and FM together
+target_link_libraries(layer PRIVATE tines fm)
+tommy_engine_options(layer)
+
 add_library(engines INTERFACE)
-target_link_libraries(engines INTERFACE tines reeds hybrid fm)
+target_link_libraries(engines INTERFACE tines reeds hybrid fm layer)
 tommy_instrument(TommyTines CODE TmTn ENGINE engines SOURCES product/Product.cpp)
