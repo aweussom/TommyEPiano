@@ -11,7 +11,7 @@ The sound is computed; only the Clavinet starts from recorded attacks.
 | FM | Piano DX, Piano TX, Piano Bells |
 | Layered | Rhodes + FM |
 
-Acoustic pianos are in TommyGrand, organs in TommyTone.
+Acoustic pianos are in TommyTiano, organs in TommyTone.
 
 ## Installing
 
