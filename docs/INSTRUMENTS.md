@@ -14,6 +14,9 @@ instrument choice is saved in projects and presets; new instruments go at the en
 | 6 | Wurlitzer 200A | `wurli` | reed pianos | physical model | A1–C7 | 44.1 kHz |
 | 7 | Hohner Pianet T | `pianet` | reed pianos | physical model | F1–E6 | 44.1 kHz |
 | 8 | Hohner Clavinet D6 | `clavinet` | hybrid | hybrid | E1–E7 | host rate (bank 44.1 kHz) |
+| 9 | FM Piano DX | `fm_dx` | FM | six operators | A0–C8 | 44.1 kHz |
+| 10 | FM Piano TX | `fm_tx` | FM | six operators | A0–C8 | 44.1 kHz |
+| 11 | FM Piano Bells | `fm_bells` | FM | six operators | A0–C8 | 44.1 kHz |
 
 - **Physical models** (the Rhodes and reed engines): every key is a physical system of hammer (or the Pianet's pad), tine or reed and
   pickup; no samples. The presets are calibrated key by key against recordings at 44.1 kHz. The Pianet has no sustain pedal (the
@@ -21,6 +24,8 @@ instrument choice is saved in projects and presets; new instruments go at the en
 - **Hybrid voices** (the hybrid engine): a short PCM attack from the bank crossfades into 48 computed modes per key; decay, damper,
   half pedal are computed. The bank is built into the plug-in; no
   bank files are needed at run time.
+- **FM** (`engine/adapters/fm_engine.cpp`): three pairs of sines. Brightness (`voicing_hardness`) is 6 dB of modulation index per 100 %,
+  Decay and Damper stretch the times, Detune (`voicing_unison`) moves the second layer of TX and Bells, Stretch is cents an octave.
 
 ## Voicing
 

@@ -21,6 +21,13 @@ endforeach()
 
 tommy_hybrid_engine(BANKS engine/banks/clav.bank)
 
+# the FM core of Dexed, untouched; its short class names are renamed so that they meet nobody else's
+file(GLOB msfa engine/fm/msfa/*.cc)
+add_library(fm STATIC ${msfa} engine/adapters/fm_engine.cpp)
+target_include_directories(fm PRIVATE engine/fm)
+target_compile_definitions(fm PRIVATE Env=MsfaEnv Sin=MsfaSin Exp2=MsfaExp2 Tanh=MsfaTanh)
+tommy_engine_options(fm)
+
 add_library(engines INTERFACE)
-target_link_libraries(engines INTERFACE tines reeds hybrid)
+target_link_libraries(engines INTERFACE tines reeds hybrid fm)
 tommy_instrument(TommyTines CODE TmTn ENGINE engines SOURCES product/Product.cpp)

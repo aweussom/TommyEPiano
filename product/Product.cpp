@@ -10,6 +10,7 @@ namespace tw::engines
 {
 std::unique_ptr<SoundEngine> createTinesEngine (const Setup& setup, std::string* error);
 std::unique_ptr<SoundEngine> createReedsEngine (const Setup& setup, std::string* error);
+std::unique_ptr<SoundEngine> createFmEngine (const Setup& setup, std::string* error);
 } // namespace tw::engines
 
 namespace tw
@@ -31,7 +32,7 @@ namespace ids
 
 namespace
 {
-enum Family { Tines, Reeds, Clavinet };
+enum Family { Tines, Reeds, Clavinet, Fm };
 
 std::unique_ptr<engines::SoundEngine> create (int family, const engines::Setup& setup, std::string* error)
 {
@@ -39,6 +40,7 @@ std::unique_ptr<engines::SoundEngine> create (int family, const engines::Setup& 
     {
         case Tines: return engines::createTinesEngine (setup, error);
         case Reeds: return engines::createReedsEngine (setup, error);
+        case Fm: return engines::createFmEngine (setup, error);
         default: return engines::createHybridEngine (setup, error);
     }
 }
@@ -175,6 +177,17 @@ std::vector<FactoryPreset> presets()
                                             { ids::fxTreble, -1 } } },
         { "Vintage Drive", "mark2", { { ids::volume, -8 }, { ids::hardness, 30 }, { ids::fxOn, 1 }, { ids::panOn, 0 }, { ids::delayOn, 0 }, { ids::fxDrive, 55 },
                                         { ids::fxBass, -2 } } },
+        // FM, since 2026-12-17
+        { "TX Warm", "fm_tx", { { ids::hardness, -60 }, { ids::reverbOn, 1 }, { ids::reverbMix, 14 } } }, // 33
+        { "TX Bright", "fm_tx", { { ids::hardness, 60 }, { ids::reverbOn, 1 }, { ids::reverbMix, 12 } } },
+        { "TX Mellow", "fm_tx", { { ids::hardness, -140 }, { ids::reverbOn, 1 }, { ids::reverbMix, 18 } } },
+        { "DX Production", "fm_dx", { { ids::volume, 2 }, { ids::hardness, 30 }, { ids::fxOn, 1 }, { ids::panOn, 0 }, { ids::delayOn, 0 }, { ids::fxDrive, 0 }, { ids::chorusOn, 1 },
+                                        { ids::chorusRate, 0.6f }, { ids::chorusDepth, 2 } } },
+        { "DX Ballad", "fm_dx", { { ids::hardness, -50 }, { ids::decay, 30 }, { ids::fxOn, 1 }, { ids::panOn, 0 }, { ids::delayOn, 0 }, { ids::fxDrive, 0 }, { ids::chorusOn, 1 },
+                                    { ids::chorusRate, 0.4f }, { ids::chorusDepth, 2.5f }, { ids::reverbOn, 1 }, { ids::reverbMix, 24 }, { ids::reverbDecay, 2.4f } } },
+        { "DX Sweet", "fm_dx", { { ids::hardness, -110 }, { ids::reverbOn, 1 }, { ids::reverbMix, 16 } } },
+        { "DX Ballad Bells", "fm_bells", { { ids::reverbOn, 1 }, { ids::reverbMix, 24 }, { ids::reverbDecay, 2.6f } } },
+        { "FM Modern", "fm_bells", { { ids::hardness, -70 }, { ids::fxOn, 1 }, { ids::panOn, 0 }, { ids::delayOn, 0 }, { ids::fxDrive, 0 }, { ids::compOn, 1 }, { ids::compAmount, 30 } } },
     };
 }
 
@@ -187,11 +200,12 @@ Control knob (const char* id, const char* name, const char* label, const char* h
 const Product& product()
 {
     static const Product p {
-        "TommyTines", "TOMMYTINES", "PHYSICAL KEYS", "Tine, reed and string.",
-        "Electric pianos for playing along: Rhodes, Wurlitzer and Pianet as physical models, and a Clavinet. "
+        "TommyTines", "TOMMYTINES", "PHYSICAL KEYS", "Tine, reed, string and FM.",
+        "Electric pianos for playing along: Rhodes, Wurlitzer and Pianet as physical models, a Clavinet, and FM. "
         "A fork of ToneWerk. GPL-3.0-or-later.",
         { "Sound engines: ToneWerk by Michi71 (GPL-3.0-or-later). Wurlitzer pickup: the tables of openwurli (GPL-3.0-or-later).",
-            "Clavinet, from a free recording: Lith\xe2\x80\x99s Realistic Clavinet by Lithalean/Mike77154 (CC BY 3.0)." },
+            "Clavinet, from a free recording: Lith\xe2\x80\x99s Realistic Clavinet by Lithalean/Mike77154 (CC BY 3.0).",
+            "FM core: msfa by Google and Pascal Gauthier, from Dexed (Apache-2.0); the voices are our own." },
         { { "openwurli", "https://github.com/hal0zer0/openwurli" } },
 
         "VOICING", "The character beneath the keys", "Reset to calibrated",
@@ -212,6 +226,11 @@ const Product& product()
                 { { "ATTACK", { ids::hardness } }, { "DECAY", { ids::decay } }, { "TUNING", { ids::unison, ids::stretch } } },
                 {},
                 { { ids::hardness, "Hardness: the timbre of a harder or softer strike (32 velocity steps per 100 %)." } } },
+            { "FM PIANOS", "FM PIANO", "Sines that move each other's phase: the electric piano of the eighties.", "FM SYNTHESIS", "FM synthesis \xc2\xb7 six operators",
+                { { "BRIGHTNESS", { ids::hardness } }, { "DECAY", { ids::decay, ids::damperRelease } }, { "TUNING", { ids::unison, ids::stretch } } },
+                { { ids::hardness, "Brightness" }, { ids::unison, "Detune" } },
+                { { ids::hardness, "How far the modulators move the carriers: 6 dB per 100 %, brighter or rounder." },
+                    { ids::unison, "How far apart the two layers are tuned (TX and Bells; DX has one)." } } },
         },
 
         // The physical models keep the levels their engines calibrate (the median of C3-C5 at velocity 100 on one target); the trim
@@ -227,6 +246,9 @@ const Product& product()
             { Reeds, "wurli", "Wurlitzer 200A", 0.0f, -1.3f },
             { Reeds, "pianet", "Hohner Pianet T", 0.0f, -0.7f },
             { Clavinet, "clavinet", "Hohner Clavinet D6", 3.0f, -3.4f },
+            { Fm, "fm_dx", "FM Piano DX", -10.5f, -2.0f },
+            { Fm, "fm_tx", "FM Piano TX", -10.5f, -2.0f },
+            { Fm, "fm_bells", "FM Piano Bells", -10.5f, -2.0f },
         },
 
         // A heavier hammer and a thinner tine or reed stop at +100 % and -30 %: further, with a hard hammer, the contact of the
