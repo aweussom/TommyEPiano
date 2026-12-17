@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Michi71
+// Changed 2026-12-17 for the Tommy instruments (common/UPSTREAM.md)
 // tines_engine.cpp - the Rhodes engine behind tw::engines::SoundEngine; built with pmp renamed to pmp_tines
-#include "families.h"
+#include <sound_engine.h>
 
 #include <core/engine.h>
 
@@ -24,11 +25,15 @@ namespace
             if (rate != engine_.sampleRate())
                 engine_.setSampleRate (rate);
         }
-        void noteOn (int note, int velocity) override { engine_.noteOn (note, velocity); }
-        void noteOff (int note) override { engine_.noteOff (note); }
+        void noteOn (int, int note, int velocity) override { engine_.noteOn (note, velocity); }
+        void noteOff (int, int note) override { engine_.noteOff (note); }
         void controller (int cc, int value) override { engine_.processMidiController (cc, value); }
         void allNotesOff() override { engine_.allNotesOff(); }
-        void process (float* out, int frames) override { engine_.process (out, frames); }
+        void process (float* left, float* right, int frames) override // the engine is mono
+        {
+            engine_.process (left, frames);
+            std::copy_n (left, frames, right);
+        }
         int activeKeys() const override { return engine_.activeKeys(); }
         int lowestKey() const override { return pmp::kFirstKey; }
         int highestKey() const override { return pmp::kLastKey; }
@@ -43,15 +48,15 @@ std::unique_ptr<SoundEngine> createTinesEngine (const Setup& setup, std::string*
     pmp::Params p;
     if (!p.loadPreset (setup.preset, error))
         return nullptr;
-    const auto& v = setup.voicing;
-    p.voicing.hammerHardness = v.hardness;
-    p.voicing.hammerMass = v.hammerMass;
-    p.voicing.strikePoint = v.strikePoint;
-    p.voicing.tineGauge = v.gauge;
-    p.voicing.pickupGap = v.pickupGap;
-    p.voicing.pickupOffset = v.pickupOffset;
-    p.voicing.tonebarDetune = v.tonebarDetune;
-    p.voicing.damperRelease = v.damperRelease;
+    auto v = [&setup] (const char* id) { return setup.value (id); };
+    p.voicing.hammerHardness = v ("voicing_hardness");
+    p.voicing.hammerMass = v ("voicing_hammer_mass");
+    p.voicing.strikePoint = v ("voicing_strike_point");
+    p.voicing.tineGauge = v ("voicing_gauge");
+    p.voicing.pickupGap = v ("voicing_pickup_gap");
+    p.voicing.pickupOffset = v ("voicing_pickup_offset");
+    p.voicing.tonebarDetune = v ("voicing_tonebar_detune");
+    p.voicing.damperRelease = v ("voicing_damper_release");
     if (!setup.strikeScatter)
         p.humanSpeed = 0.0f;
     // A harder or heavier hammer on a thinner tine stiffens the contact beyond what the engine's two sub-steps per sample
@@ -59,13 +64,10 @@ std::unique_ptr<SoundEngine> createTinesEngine (const Setup& setup, std::string*
     // bounds on x86). Within the plugin's ranges (mass up to +100 %, gauge down to -30 %) eight sub-steps keep every corner
     // finite; 32 leave a margin of four for other compilers and maths libraries. Neutral and softer voicings keep the
     // calibrated two, so the instruments as calibrated are unchanged.
-    if (v.hardness > 0.0f || v.hammerMass > 0.0f || v.gauge < 0.0f)
+    if (v ("voicing_hardness") > 0.0f || v ("voicing_hammer_mass") > 0.0f || v ("voicing_gauge") < 0.0f)
         p.hammerSubsteps = std::max (p.hammerSubsteps, 32.0f);
     p.trimDb += float (setup.trimDb);
     p.maxVoices = float (std::max (0, setup.maxVoices));
     return std::make_unique<TinesEngine> (p);
 }
-
-int tinesPresetCount() { return pmp::Params::presetCount(); }
-std::string tinesPresetId (int index) { return pmp::Params::presetId (index); }
 } // namespace tw::engines

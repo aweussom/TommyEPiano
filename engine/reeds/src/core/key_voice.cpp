@@ -4,6 +4,7 @@
 #include "key_voice.h"
 #include "pickup_tables.h"
 
+#include <vec4.h> // TOMMY
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -32,13 +33,11 @@ std::complex<double> poleMinusOne(double sigma, double omegaD, double h) {
 // halved as often as needed), then e^(2z) - 1 = E (E + 2). Only + - * on real.
 // four modes in one compiler vector (a NEON register in float, two in double): the per-sample loops of the voice run over
 // blocks of four with partial sums per lane, summed across the lanes at the end - another rounding than the ordered sum
-#if defined(__GNUC__) || defined(__clang__)
 #define PMP_VEC4 1
-typedef real v4r __attribute__((vector_size(4 * sizeof(real))));
+using v4r = tommy::Double4; // TOMMY: MSVC
 PMP_INLINE v4r ld4(const real* p) { v4r v; std::memcpy(&v, p, sizeof v); return v; }
 PMP_INLINE void st4(real* p, v4r v) { std::memcpy(p, &v, sizeof v); }
 PMP_INLINE real hsum4(v4r v) { return (v[0] + v[1]) + (v[2] + v[3]); }
-#endif
 
 PMP_INLINE void expm1c(real x, real y, real& er, real& ei) {
     int halvings = 0;
