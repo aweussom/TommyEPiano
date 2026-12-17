@@ -1,9 +1,8 @@
 # TommyTines
 
 Physically modelled electric pianos (Rhodes, Wurlitzer, Pianet) and a Clavinet, a fork of
-ToneWerk. Forked 2026-12-17 from 0.5.2 (`12d3a44`), branch `tommy`, remote `upstream`. The work item is `T-001`
-in the main repo, another repository, under `brain/todo/`; that repo's `AGENTS.md` and
-doctrine apply here too.
+ToneWerk. Forked 2026-12-17 from 0.5.2 (`12d3a44`), branch `tommy`, remote `upstream`. The instruments are for the
+JJazzLab fork (the user, 2026-12-17).
 
 ## Where things are
 
@@ -52,14 +51,12 @@ still says what follows from each choice.
   is GPL-3.0-or-later). This replaces the Resonant Grand fork decided earlier the same
   day, superseded here.
 - **Calibrated against samples from the Genos.** No recording enters the signal path.
-  Recommended reading of that, in T-001: ToneWerk's own calibrated presets stay, and a
+  Recommended reading of that: ToneWerk's own calibrated presets stay, and a
   preset per Genos voice fits velocity, level, voicing and output.
-- the host hosts it as a VST3 like any other instrument; nothing of it goes into
-  the main repo's `engine/`.
 - Its engines are copies of its author's private code bases (`../ToneWerk/CLAUDE.md`):
   new versions arrive upstream as whole copies. Keep our engine changes few and marked.
 - ToneWerk's calibration tool and reference samples are not in its repository
-  `[OBSERVED 2026-12-17]`; we write our own fitting tool, in the main repo's `_bench/`.
+  `[OBSERVED 2026-12-17]`; a fitting tool would be our own.
 
 ## One look for all our instruments
 
@@ -147,7 +144,7 @@ short sampled attack that crossfades into computed modes. We will have the sampl
 The fit needs dry mono recordings: no effects, no EQ, gain never changed between
 files, many velocities per note, held to silence, plus releases and re-strikes.
 Frodhes' capture spec (`../frodhes/docs/model/IMPLEMENTATION-v3.md` §7.4) is a good
-checklist; T-001 holds ours. Their trust rules (§7.2) say which kind of recording may
+checklist. Their trust rules (§7.2) say which kind of recording may
 be used for which measurement; the same care applies to Genos voices, which are
 Yamaha's processed samples of an instrument and not the instrument.
 
