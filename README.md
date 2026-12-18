@@ -13,6 +13,9 @@ The sound is computed; only the Clavinet starts from recorded attacks.
 
 Acoustic pianos are in TommyPiano, organs in TommyOrgan.
 
+**What it is for.** It was made for playing along with Yamaha arranger styles (Genos, and older Tyros and PSR styles) in a fork of
+[JJazzLab](https://github.com/jjazzboss/JJazzLab): presets after the electric pianos those styles use most, at one level with the other Tommy instruments. It is an ordinary VST3 plug-in, though, and plays in any host, for anything.
+
 ## Installing
 
 The plug-in is the folder `TommyEPiano.vst3` (18 MB), with everything inside: no runtime, sample library or other file is needed.
