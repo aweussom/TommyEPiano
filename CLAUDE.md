@@ -1,4 +1,4 @@
-# TommyTines
+# TommyEPiano
 
 Physically modelled electric pianos (Rhodes, Wurlitzer, Pianet) and a Clavinet, a fork of
 ToneWerk. Forked 2026-12-17 from 0.5.2 (`12d3a44`), branch `tommy`, remote `upstream`. The instruments are for the
@@ -47,7 +47,7 @@ still says what follows from each choice.
 
 ## Decided (the user, 2026-12-17)
 
-- **TommyTines is a fork of ToneWerk** (`../ToneWerk`, GPL-3.0-or-later, so TommyTines
+- **TommyEPiano is a fork of ToneWerk** (`../ToneWerk`, GPL-3.0-or-later, so TommyEPiano
   is GPL-3.0-or-later). This replaces the Resonant Grand fork decided earlier the same
   day, superseded here.
 - **Calibrated against samples from the Genos.** No recording enters the signal path.
@@ -71,7 +71,7 @@ other way.
 
 ## The licence wall (as it stood before the fork was chosen)
 
-With TommyTines a GPL-3 fork of ToneWerk, code from frodhes and bark-ep (GPL-3.0-only)
+With TommyEPiano a GPL-3 fork of ToneWerk, code from frodhes and bark-ep (GPL-3.0-only)
 may also be used in it. The text below was written when MIT was the aim; it still
 holds for anything meant to stay MIT, such as the shared user interface.
 
@@ -80,7 +80,7 @@ bark-ep (GPL-3.0-only), EP-MK1 (GPL-3) `[OBSERVED 2026-12-17, their LICENSE file
 Resonant Grand is MIT. So:
 
 - **No code, no generated tables, no calibrated numbers are copied from them.** One
-  copied file makes TommyTines GPL-3. That may be acceptable one day; it is the owner's
+  copied file makes TommyEPiano GPL-3. That may be acceptable one day; it is the owner's
   decision and it has not been made.
 - They are read for what they teach: which physics matters, which papers, what was
   measured, what failed. Equations from papers are written from the paper.
@@ -159,6 +159,6 @@ Yamaha's processed samples of an instrument and not the instrument.
 - Follow ToneWerk's own `CLAUDE.md` in files that come from it: parameter IDs and the
   order of instruments are saved in projects and are never renamed or reordered; do
   not restyle. Keep its history, licence and SPDX headers. The name ToneWerk is its
-  author's; ours is TommyTines.
+  author's; ours is TommyEPiano.
 - Every claim about how a real instrument or a Genos voice behaves carries its source:
   a paper, a measurement of ours with its date, or `[GUESS]`.

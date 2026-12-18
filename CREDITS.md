@@ -1,6 +1,6 @@
-# TommyTines: credits and licences
+# TommyEPiano: credits and licences
 
-TommyTines is free software under the GNU General Public License, version 3 or later (`LICENSE`).
+TommyEPiano is free software under the GNU General Public License, version 3 or later (`LICENSE`).
 
 Panel and effects: [ToneWerk](https://github.com/Michi71/ToneWerk) by Michi71 (GPL-3.0-or-later). Framework: [JUCE](https://juce.com)
 (AGPLv3). Font: [Inter](https://github.com/rsms/inter) by Rasmus Andersson (SIL Open Font License 1.1).

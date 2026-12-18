@@ -1,4 +1,4 @@
-# TommyTines
+# TommyEPiano
 
 Electric pianos as one VST3 instrument for Windows 11. A fork of [ToneWerk](https://github.com/Michi71/ToneWerk), GPL-3.0-or-later.
 The sound is computed; only the Clavinet starts from recorded attacks.
@@ -11,11 +11,11 @@ The sound is computed; only the Clavinet starts from recorded attacks.
 | FM | Piano DX, Piano TX, Piano Bells |
 | Layered | Rhodes + FM |
 
-Acoustic pianos are in TommyTiano, organs in TommyTone.
+Acoustic pianos are in TommyPiano, organs in TommyOrgan.
 
 ## Installing
 
-The plug-in is the folder `TommyTines.vst3` (18 MB), with everything inside: no runtime, sample library or other file is needed.
+The plug-in is the folder `TommyEPiano.vst3` (18 MB), with everything inside: no runtime, sample library or other file is needed.
 `build.ps1 <folder> -Install` copies it to `%LOCALAPPDATA%\Programs\Common\VST3`. For another PC, copy the whole folder to the same place there,
 not only the file of the same name inside it.
 
@@ -35,7 +35,7 @@ The folder belongs in `instruments/elpiano/`, beside `instruments/common`, which
 `common/README.md` lists:
 
 ```
-pwsh -File common\build.ps1 elpiano\TommyTines -Test
+pwsh -File common\build.ps1 elpiano\TommyEPiano -Test
 ```
 
 `engine/` holds the sound, `product/Product.cpp` everything the panel shows, `docs/INSTRUMENTS.md` the instruments and controls.

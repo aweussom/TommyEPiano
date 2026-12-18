@@ -1,6 +1,6 @@
 # The instruments
 
-TommyTines plays presets of ToneWerk's engines (versions: [engine/UPSTREAM.md](../engine/UPSTREAM.md)). The index in the
+TommyEPiano plays presets of ToneWerk's engines (versions: [engine/UPSTREAM.md](../engine/UPSTREAM.md)). The index in the
 instrument choice is saved in projects and presets; new instruments go at the end of the list in `product/Product.cpp`.
 
 | # | Instrument | Engine preset | Engine | Voice | Keys | Rate |

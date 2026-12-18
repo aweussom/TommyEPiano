@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // SPDX-FileCopyrightText: 2026 Michi71
 // Changed 2026-12-17: gathered from ToneWerk's Parameters.cpp, PresetManager.cpp and PluginEditor.cpp
-// Product.cpp - TommyTines: the electric pianos (Rhodes, Wurlitzer, Pianet) and the Clavinet
+// Product.cpp - TommyEPiano: the electric pianos (Rhodes, Wurlitzer, Pianet) and the Clavinet
 #include <Parameters.h>
 
 #include <hybrid_engine.h>
@@ -206,7 +206,7 @@ Control knob (const char* id, const char* name, const char* label, const char* h
 const Product& product()
 {
     static const Product p {
-        "TommyTines", "TOMMYTINES", "PHYSICAL KEYS", "Tine, reed, string and FM.",
+        "TommyTines", "TOMMYEPIANO", "PHYSICAL KEYS", "Tine, reed, string and FM.",
         "Electric pianos for playing along: Rhodes, Wurlitzer and Pianet as physical models, a Clavinet, and FM. "
         "A fork of ToneWerk. GPL-3.0-or-later.",
         { "Sound engines: ToneWerk by Michi71 (GPL-3.0-or-later). Wurlitzer pickup: the tables of openwurli (GPL-3.0-or-later).",

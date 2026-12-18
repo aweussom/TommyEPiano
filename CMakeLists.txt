@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-# TommyTines - VST3 for Windows 11. Build: pwsh -File ..\..\common\build.ps1 elpiano\TommyTines
+# TommyEPiano - VST3 for Windows 11. Build: pwsh -File ..\..\common\build.ps1 elpiano\TommyEPiano
 cmake_minimum_required(VERSION 3.25)
-project(TommyTines VERSION 0.1.0 LANGUAGES C CXX RC)
+project(TommyEPiano VERSION 0.1.0 LANGUAGES C CXX RC)
 include(../../common/cmake/TommyInstrument.cmake)
 
 # Both engines call themselves pmp::Engine: each is a library of its own with the namespace renamed, so the copied sources stay
@@ -34,4 +34,4 @@ tommy_engine_options(layer)
 
 add_library(engines INTERFACE)
 target_link_libraries(engines INTERFACE tines reeds hybrid fm layer)
-tommy_instrument(TommyTines CODE TmTn ENGINE engines SOURCES product/Product.cpp)
+tommy_instrument(TommyEPiano CODE TmTn ENGINE engines SOURCES product/Product.cpp)

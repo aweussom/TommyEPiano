@@ -1,4 +1,4 @@
-> **TommyTines:** taken from ToneWerk 0.5.2 (`12d3a44`). The text below is ToneWerk's and describes its layout. Here: `hybrid` and
+> **TommyEPiano:** taken from ToneWerk 0.5.2 (`12d3a44`). The text below is ToneWerk's and describes its layout. Here: `hybrid` and
 > `fx` are in `../../../common`, only the Clavinet's bank is left in `banks/`, the banks are Windows resources, the compiler is MSVC.
 
 # The sound engines
