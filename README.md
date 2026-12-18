@@ -49,3 +49,14 @@ pwsh -File common\build.ps1 elpiano\TommyEPiano -Test
 `engine/` holds the sound, `product/Product.cpp` everything the panel shows, `docs/INSTRUMENTS.md` the instruments and controls.
 
 Open work: `TODO.md`. Tried and dropped: `TODONT.md`. Credits: `CREDITS.md`.
+
+## Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+Releases are built on GitHub from this repository (`.github/workflows/release.yml`) and signed only from those builds.
+
+- Committers and reviewers: [aweussom](https://github.com/aweussom)
+- Approvers: [aweussom](https://github.com/aweussom)
+
+**Privacy policy:** this program will not transfer any information to other networked systems unless specifically requested by the
+user or the person installing or operating it.
