@@ -50,9 +50,9 @@ still says what follows from each choice.
 - **TommyEPiano is a fork of ToneWerk** (`../ToneWerk`, GPL-3.0-or-later, so TommyEPiano
   is GPL-3.0-or-later). This replaces the Resonant Grand fork decided earlier the same
   day, superseded here.
-- **Calibrated against samples from the Genos.** No recording enters the signal path.
+- **Calibrated against samples from the arranger keyboard.** No recording enters the signal path.
   Recommended reading of that: ToneWerk's own calibrated presets stay, and a
-  preset per Genos voice fits velocity, level, voicing and output.
+  preset per keyboard voice fits velocity, level, voicing and output.
 - Its engines are copies of its author's private code bases (`../ToneWerk/CLAUDE.md`):
   new versions arrive upstream as whole copies. Keep our engine changes few and marked.
 - ToneWerk's calibration tool and reference samples are not in its repository
@@ -145,7 +145,7 @@ The fit needs dry mono recordings: no effects, no EQ, gain never changed between
 files, many velocities per note, held to silence, plus releases and re-strikes.
 Frodhes' capture spec (`../frodhes/docs/model/IMPLEMENTATION-v3.md` §7.4) is a good
 checklist. Their trust rules (§7.2) say which kind of recording may
-be used for which measurement; the same care applies to Genos voices, which are
+be used for which measurement; the same care applies to the keyboard's voices, which are
 Yamaha's processed samples of an instrument and not the instrument.
 
 ## Working here
@@ -160,5 +160,5 @@ Yamaha's processed samples of an instrument and not the instrument.
   order of instruments are saved in projects and are never renamed or reordered; do
   not restyle. Keep its history, licence and SPDX headers. The name ToneWerk is its
   author's; ours is TommyEPiano.
-- Every claim about how a real instrument or a Genos voice behaves carries its source:
+- Every claim about how a real instrument or a keyboard voice behaves carries its source:
   a paper, a measurement of ours with its date, or `[GUESS]`.

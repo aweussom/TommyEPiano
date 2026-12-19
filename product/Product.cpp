@@ -168,7 +168,7 @@ std::vector<FactoryPreset> presets()
                                                       { ids::compOn, 0 }, { ids::chorusOn, 0 }, { ids::phaserOn, 0 },
                                                       { ids::delayOn, 0 }, { ids::reverbOn, 0 }, { ids::hardness, 60 },
                                                       { ids::pickupGap, 30 }, { ids::pickupOffset, 0.06f } } },
-        // 2026-12-17: the electric pianos the Genos styles use most. The Suitcase is a Mark I with its own amplifier
+        // 2026-12-17: the electric pianos the arranger styles use most. The Suitcase is a Mark I with its own amplifier
         { "Suitcase Soft", "mark1", { { ids::volume, -3 }, { ids::hardness, -50 }, { ids::fxOn, 1 }, { ids::panOn, 0 }, { ids::delayOn, 0 },
                                         { ids::fxDrive, 10 }, { ids::fxBass, 2 }, { ids::fxTreble, -1 } } },
         { "Suitcase Hard", "mark1", { { ids::volume, -7 }, { ids::hardness, 50 }, { ids::pickupOffset, 0.2f }, { ids::fxOn, 1 }, { ids::panOn, 0 },
